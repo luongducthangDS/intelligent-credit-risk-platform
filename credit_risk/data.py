@@ -63,8 +63,10 @@ ENRICHED_FEATURES = ENRICHED_APPLICATION_FEATURES + HISTORY_FEATURES + [
 
 
 def load_mart(
-    source: Path, scratch: Path, *, parquet: bool = False, enriched: bool = False
+    source: Path, scratch: Path, *, parquet: bool = False, enriched: bool = False, research: bool = False
 ) -> tuple[pd.DataFrame, dict]:
+    if research and not (parquet and enriched):
+        raise ValueError("Research features require the enriched Parquet input")
     if parquet:
         inputs = {
             table: [str(path) for path in sorted((source / Path(filename).stem).glob("*.parquet")) if path.is_file()]
@@ -164,14 +166,27 @@ def load_mart(
                 SELECT SK_ID_BUREAU, AMT_CREDIT_SUM, AMT_CREDIT_SUM_DEBT, AMT_CREDIT_SUM_OVERDUE
                 FROM {reader}
             """, [inputs["bureau"]])
-            mart = con.execute((ROOT / "sql" / "home_credit_enriched.sql").read_text(encoding="utf-8-sig")).df()
+            query = (ROOT / "sql" / "home_credit_enriched.sql").read_text(encoding="utf-8-sig")
+            if research:
+                from .research_features import augment_mart
+
+                con.execute(f"CREATE TEMP TABLE enriched_mart AS {query}")
+                augment_mart(con, inputs)
+                mart = con.execute("SELECT * FROM research_mart ORDER BY application_id").df()
+            else:
+                mart = con.execute(query).df()
         else:
             mart = con.execute("SELECT * FROM application_mart ORDER BY application_id").df()
 
     if len(mart) != counts["applications"] or not mart.application_id.is_unique:
         raise ValueError("Application grain reconciliation failed")
     mart["target"] = mart.target.astype(int)
-    feature_columns = ENRICHED_FEATURES if enriched else FEATURES
+    if research:
+        from .research_features import FULL_FEATURES
+
+        feature_columns = FULL_FEATURES
+    else:
+        feature_columns = ENRICHED_FEATURES if enriched else FEATURES
     mart.loc[:, feature_columns] = mart.loc[:, feature_columns].replace([np.inf, -np.inf], np.nan)
     quality = {
         "source_rows": counts,

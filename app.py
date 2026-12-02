@@ -10,6 +10,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from credit_risk.policy import policy_summary
+from credit_risk.research_dashboard import render_research
 
 
 ROOT = Path(__file__).resolve().parent
@@ -57,13 +58,27 @@ runs = sorted(
     ],
     reverse=True,
 )
+public_evidence = ROOT / "docs/home-credit-crossfit-evidence.json"
+research_run = REPORTS / "home-credit-crossfit" / "evaluation.json"
+if research_run.is_file():
+    runs.insert(0, research_run)
+elif public_evidence.is_file():
+    runs.insert(0, public_evidence)
 if not runs:
     st.info("Tạo báo cáo trước bằng lệnh trong README, rồi mở lại ứng dụng.")
     st.stop()
 
 preferred_runs = ("home-credit-hf-enriched", "home-credit-hf")
-default_index = next((runs.index(REPORTS / name) for name in preferred_runs if REPORTS / name in runs), 0)
-run_path = st.sidebar.selectbox("Lượt chạy", runs, index=default_index, format_func=lambda item: item.name)
+default_index = 0 if runs[0].is_file() else next(
+    (runs.index(REPORTS / name) for name in preferred_runs if REPORTS / name in runs), 0
+)
+run_path = st.sidebar.selectbox(
+    "Lượt chạy", runs, index=default_index,
+    format_func=lambda item: "Home Credit · OOF 5 fold" if item.is_file() else item.name,
+)
+if run_path.is_file():
+    render_research(json.loads(run_path.read_text(encoding="utf-8")))
+    st.stop()
 data = load_run(run_path)
 metrics = data["metrics"]
 quality = data["quality"]

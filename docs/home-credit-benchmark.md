@@ -1,5 +1,7 @@
 # Intelligent Credit Risk · Home Credit
 
+> Phiên bản holdout trước. Xem [đánh giá ngoài mẫu 5 fold](home-credit-crossfit.md) để đọc benchmark chính.
+
 Dự báo **khả năng gặp khó khăn thanh toán** trên hồ sơ vay và mô phỏng ưu tiên rà soát. DuckDB kết hợp bốn bảng có **307.511 hồ sơ** mang nhãn, **1.716.428** bản ghi bureau, **1.670.214** khoản vay trước và **13.605.401** dòng trả góp. Mart giữ một dòng mỗi hồ sơ.
 
 ## Kết quả holdout

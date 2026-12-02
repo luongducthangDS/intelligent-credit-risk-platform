@@ -1,33 +1,37 @@
-# Intelligent Credit Risk · Home Credit
+# Home Credit · Ưu tiên rà soát hồ sơ tín dụng
 
-Dự án Data Science dự báo khó khăn thanh toán và ưu tiên rà soát hồ sơ vay. Pipeline Python, DuckDB SQL và LightGBM kết hợp **4 bảng nguồn** thành một mart có **307.511 hồ sơ**, với **33 đặc trưng** ở cấu hình được chọn.
+Dự đoán hồ sơ có nguy cơ gặp khó khăn thanh toán và xếp thứ tự rà soát khi nguồn lực có hạn. Pipeline tổng hợp bốn bảng bằng DuckDB SQL, sau đó so sánh hai cấu hình LightGBM có và không có lịch sử khoản vay.
 
-## Benchmark trên 46.128 hồ sơ holdout
+## Kết quả ngoài mẫu
 
-| Cấu hình | Average Precision | ROC-AUC |
-|---|---:|---:|
-| LightGBM cơ sở · 13 đặc trưng | 0,182 | 0,699 |
-| LightGBM cố định · 33 đặc trưng | 0,2655 | 0,764 |
-| **LightGBM tinh chỉnh · 33 đặc trưng** | **0,268** | **0,766** |
+Mỗi hồ sơ trong **307.511 hồ sơ có nhãn** được dự đoán đúng một lần trên fold ngoài. Tỷ lệ ca dương là **8,07%**.
 
-Với tải rà soát **29,7%**, LightGBM phát hiện **2.454/3.724 ca (65,9%)**. Quy tắc trả góp trên thu nhập phát hiện **1.136 ca (30,5%)** và rà soát ít hơn 4 hồ sơ. Hai ngưỡng được khóa trên tập policy. [Thiết kế đánh giá, cấu hình và bảng đầy đủ](docs/home-credit-benchmark.md) · [Số liệu tổng hợp](docs/home-credit-benchmark-metrics.json)
+| Phương án | Average Precision | ROC-AUC | Brier sau hiệu chỉnh |
+|---|---:|---:|---:|
+| Quy tắc trả góp / thu nhập | 0,084 | 0,520 | — |
+| LightGBM chỉ dùng thông tin hồ sơ | 0,241 | 0,757 | 0,06791 |
+| **LightGBM dùng hồ sơ và lịch sử** | **0,268** | **0,778** | **0,06651** |
+
+Ở tải rà soát **10%**, mỗi phương án rà soát đúng **30.750 hồ sơ**. Mô hình dùng lịch sử phát hiện **9.042 ca (36,4% recall)**, thêm **800 ca** so với LightGBM chỉ dùng hồ sơ. Precision của mô hình đầy đủ là **29,4%**. [Phương pháp, kết quả theo fold và các mức tải](docs/home-credit-crossfit.md) · [Số liệu tổng hợp JSON](docs/home-credit-crossfit-evidence.json)
 
 ## Dashboard
 
-| Danh mục | Đánh giá mô hình | Mô phỏng xét duyệt |
+| Xếp hạng rủi ro | Tải rà soát | Calibration và SHAP |
 |---|---|---|
-| [![Phân khúc và KPI](docs/hc-hf-portfolio.png)](docs/hc-hf-portfolio.png) | [![Benchmark, calibration và SHAP](docs/hc-hf-model-evaluation.png)](docs/hc-hf-model-evaluation.png) | [![Hiệu quả rà soát theo ngưỡng và LGD](docs/hc-hf-policy.png)](docs/hc-hf-policy.png) |
+| [![AP qua năm fold](docs/hc-oof-ranking.png)](docs/hc-oof-ranking.png) | [![Recall tại cùng số lượt rà soát](docs/hc-oof-capacity.png)](docs/hc-oof-capacity.png) | [![Calibration và đóng góp SHAP](docs/hc-oof-diagnostics.png)](docs/hc-oof-diagnostics.png) |
 
-## Tái lập
-
-Cài môi trường Python 3.11. Chuẩn bị bốn bảng theo [hướng dẫn và checksum](data/README.md), hoặc chạy demo mô phỏng để xem dashboard.
+## Chạy lại
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m credit_risk --home-credit-hf data/home-credit-hf --hf-profile enriched --output reports/home-credit-hf-enriched
 python -m streamlit run app.py
 ```
 
-Chạy demo bằng `python -m credit_risk --demo --output reports/demo`. Chạy kiểm thử bằng `python -m unittest discover -s tests -v`.
+Dashboard mặc định đọc số liệu tổng hợp. Để huấn luyện lại, tải sáu shard đã ghim theo [hướng dẫn dữ liệu](data/README.md), rồi chạy:
 
-Benchmark dùng bản Home Credit trên Hugging Face tại revision đã ghim. Pipeline bỏ cột `application_date` của bản này và dùng các trường ngày tương đối có sẵn để xây đặc trưng lịch sử. Kết quả là đánh giá offline trên cùng holdout đã dùng ở lượt cơ sở. [Nguồn dữ liệu](https://huggingface.co/datasets/mohameddhameem/home-credit-default-risk/tree/0c3a5ef31b39190ca2ac649d79b42c7f5b078227) · [Điều khoản của nguồn Kaggle](https://www.kaggle.com/competitions/home-credit-default-risk/rules)
+```powershell
+python -m credit_risk.crossfit --source data/home-credit-hf --output reports/home-credit-crossfit
+python -m unittest discover -s tests -v
+```
+
+Các fold được chia stratified theo ID hồ sơ. Kết quả đo hiệu quả xếp hạng trên dữ liệu lịch sử, với khả năng tổng quát hóa theo thời gian và tác động sau can thiệp còn chưa được đo. [Định nghĩa và cách chấm Kaggle](https://www.kaggle.com/competitions/home-credit-default-risk/overview/evaluation) · [Manifest bản mirror](docs/home-credit-hf-source.json)

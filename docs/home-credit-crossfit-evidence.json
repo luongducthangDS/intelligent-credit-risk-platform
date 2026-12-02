@@ -1,0 +1,1300 @@
+{
+  "seed": 20261202,
+  "feature_counts": {
+    "application": 31,
+    "relational": 81
+  },
+  "features": {
+    "application": [
+      "reported_income",
+      "credit_to_income",
+      "annuity_to_income",
+      "annuity_to_credit",
+      "external_score_1",
+      "external_score_2",
+      "external_score_3",
+      "mean_external_score",
+      "observed_external_scores",
+      "employment_years",
+      "goods_to_credit",
+      "applied_credit",
+      "application_annuity",
+      "is_revolving",
+      "bureau_requests_month",
+      "bureau_requests_quarter",
+      "bureau_requests_year",
+      "external_score_min",
+      "external_score_max",
+      "external_score_spread",
+      "goods_to_income",
+      "days_since_registration",
+      "days_since_id_change",
+      "days_since_phone_change",
+      "bureau_requests_hour",
+      "bureau_requests_day",
+      "bureau_requests_week",
+      "documents_provided",
+      "uses_work_phone",
+      "income_is_wage",
+      "income_is_pension"
+    ],
+    "relational": [
+      "reported_income",
+      "credit_to_income",
+      "annuity_to_income",
+      "annuity_to_credit",
+      "external_score_1",
+      "external_score_2",
+      "external_score_3",
+      "mean_external_score",
+      "observed_external_scores",
+      "employment_years",
+      "goods_to_credit",
+      "applied_credit",
+      "application_annuity",
+      "is_revolving",
+      "bureau_requests_month",
+      "bureau_requests_quarter",
+      "bureau_requests_year",
+      "external_score_min",
+      "external_score_max",
+      "external_score_spread",
+      "goods_to_income",
+      "days_since_registration",
+      "days_since_id_change",
+      "days_since_phone_change",
+      "bureau_requests_hour",
+      "bureau_requests_day",
+      "bureau_requests_week",
+      "documents_provided",
+      "uses_work_phone",
+      "income_is_wage",
+      "income_is_pension",
+      "bureau_loan_count",
+      "bureau_active_count",
+      "bureau_avg_days_overdue",
+      "prior_application_count",
+      "prior_approved_count",
+      "prior_refusal_rate",
+      "scheduled_installment_count",
+      "installment_late_ratio",
+      "installment_avg_days_late",
+      "bureau_loans_last_year",
+      "bureau_accounts_overdue",
+      "active_bureau_debt_to_income",
+      "bureau_overdue_to_credit",
+      "days_since_last_prior_decision",
+      "prior_applications_last_year",
+      "prior_refusal_rate_last_year",
+      "bureau_loans_180d",
+      "bureau_loans_2y",
+      "bureau_days_since_last_loan",
+      "bureau_active_debt_ratio",
+      "bureau_active_debt_max",
+      "bureau_overdue_amount_max",
+      "bureau_overdue_days_max",
+      "bureau_overdue_days_mean",
+      "bureau_prolonged_loans",
+      "bureau_credit_card_count",
+      "bureau_consumer_credit_count",
+      "bureau_active_share",
+      "prior_decisions_90d",
+      "prior_decisions_180d",
+      "prior_accepted_365d",
+      "prior_refused_365d",
+      "prior_days_since_last_refusal",
+      "prior_approved_amount_mean",
+      "prior_approved_amount_max",
+      "prior_approved_term_mean",
+      "prior_approved_credit_to_requested",
+      "prior_latest_approved_credit",
+      "prior_latest_approved_annuity",
+      "prior_approved_amount_to_current",
+      "prior_latest_approval_days",
+      "payments_due_90d",
+      "payments_due_365d",
+      "payments_late_rate_90d",
+      "payments_late_rate_365d",
+      "payments_shortfall_share_365d",
+      "payments_recent_max_delay",
+      "payments_days_since_last_late",
+      "payments_underpaid_count",
+      "payments_recent_avg_late_days"
+    ]
+  },
+  "parameters": {
+    "n_estimators": 850,
+    "learning_rate": 0.045,
+    "num_leaves": 31,
+    "max_depth": 7,
+    "min_child_samples": 110,
+    "reg_alpha": 0.2,
+    "reg_lambda": 8,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.9,
+    "n_jobs": 4,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1,
+    "metric": "average_precision"
+  },
+  "quality": {
+    "source_rows": {
+      "applications": 307511,
+      "bureau": 1716428,
+      "previous_applications": 1670214,
+      "installments": 13605401
+    },
+    "out_of_labelled_cohort": {
+      "bureau": 251103,
+      "previous_applications": 256513,
+      "installments": 2013809
+    },
+    "availability_and_key_checks": {
+      "bureau_start_unavailable_at_application": 25,
+      "bureau_update_unavailable_at_application": 17,
+      "previous_decisions_unavailable_at_application": 0,
+      "installment_due_unavailable_at_application": 0,
+      "payments_on_or_after_application": 0,
+      "payments_without_observed_date": 0,
+      "installments_without_matching_previous_application": 1250826,
+      "installments_without_valid_period_key": 0,
+      "due_periods_with_invalid_scheduled_amount": 210
+    },
+    "mart_rows": 307511,
+    "target_events": 24825,
+    "feature_null_counts": {
+      "reported_income": 0,
+      "credit_to_income": 0,
+      "annuity_to_income": 12,
+      "annuity_to_credit": 12,
+      "external_score_1": 173378,
+      "external_score_2": 660,
+      "external_score_3": 60965,
+      "mean_external_score": 172,
+      "observed_external_scores": 0,
+      "employment_years": 55374,
+      "goods_to_credit": 278,
+      "applied_credit": 0,
+      "application_annuity": 12,
+      "is_revolving": 0,
+      "bureau_requests_month": 41519,
+      "bureau_requests_quarter": 41519,
+      "bureau_requests_year": 41519,
+      "external_score_min": 172,
+      "external_score_max": 172,
+      "external_score_spread": 172,
+      "goods_to_income": 278,
+      "days_since_registration": 0,
+      "days_since_id_change": 0,
+      "days_since_phone_change": 1,
+      "bureau_requests_hour": 41519,
+      "bureau_requests_day": 41519,
+      "bureau_requests_week": 41519,
+      "documents_provided": 0,
+      "uses_work_phone": 0,
+      "income_is_wage": 0,
+      "income_is_pension": 0,
+      "bureau_loan_count": 0,
+      "bureau_active_count": 0,
+      "bureau_avg_days_overdue": 44022,
+      "prior_application_count": 0,
+      "prior_approved_count": 0,
+      "prior_refusal_rate": 16847,
+      "scheduled_installment_count": 0,
+      "installment_late_ratio": 18107,
+      "installment_avg_days_late": 157348,
+      "bureau_loans_last_year": 0,
+      "bureau_accounts_overdue": 0,
+      "active_bureau_debt_to_income": 101004,
+      "bureau_overdue_to_credit": 45104,
+      "days_since_last_prior_decision": 16454,
+      "prior_applications_last_year": 0,
+      "prior_refusal_rate_last_year": 165072,
+      "bureau_loans_180d": 44021,
+      "bureau_loans_2y": 44021,
+      "bureau_days_since_last_loan": 44021,
+      "bureau_active_debt_ratio": 104566,
+      "bureau_active_debt_max": 101499,
+      "bureau_overdue_amount_max": 44022,
+      "bureau_overdue_days_max": 44022,
+      "bureau_overdue_days_mean": 304114,
+      "bureau_prolonged_loans": 44021,
+      "bureau_credit_card_count": 44021,
+      "bureau_consumer_credit_count": 44021,
+      "bureau_active_share": 44022,
+      "prior_decisions_90d": 16454,
+      "prior_decisions_180d": 16454,
+      "prior_accepted_365d": 16454,
+      "prior_refused_365d": 16454,
+      "prior_days_since_last_refusal": 207217,
+      "prior_approved_amount_mean": 17455,
+      "prior_approved_amount_max": 17455,
+      "prior_approved_term_mean": 20076,
+      "prior_approved_credit_to_requested": 18467,
+      "prior_latest_approved_credit": 17446,
+      "prior_latest_approved_annuity": 17451,
+      "prior_approved_amount_to_current": 17455,
+      "prior_latest_approval_days": 17446,
+      "payments_due_90d": 18107,
+      "payments_due_365d": 18107,
+      "payments_late_rate_90d": 150805,
+      "payments_late_rate_365d": 92180,
+      "payments_shortfall_share_365d": 92180,
+      "payments_recent_max_delay": 245535,
+      "payments_days_since_last_late": 156880,
+      "payments_underpaid_count": 18107,
+      "payments_recent_avg_late_days": 245535
+    }
+  },
+  "versions": {
+    "duckdb": "2.0.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "lightgbm": "4.7.0"
+  },
+  "rows": 307511,
+  "positives": 24825,
+  "overall": {
+    "rule": {
+      "ap": 0.08403050594012965,
+      "roc_auc": 0.5195092713653892
+    },
+    "application": {
+      "ap": 0.24076815847693628,
+      "roc_auc": 0.7573622742655854,
+      "brier": 0.06790796085383412,
+      "brier_raw": 0.06791181165329892
+    },
+    "relational": {
+      "ap": 0.26832758016420954,
+      "roc_auc": 0.7779822911416757,
+      "brier": 0.06650792099926926,
+      "brier_raw": 0.0665172916721657
+    },
+    "prevalence_brier": 0.07421167716603479
+  },
+  "capacity": [
+    {
+      "capacity": 0.01,
+      "models": {
+        "rule": {
+          "reviewed": 3075,
+          "captured": 234,
+          "recall": 0.009425981873111782,
+          "precision": 0.07609756097560975,
+          "lift": 0.9426319062707244
+        },
+        "application": {
+          "reviewed": 3075,
+          "captured": 1419,
+          "recall": 0.05716012084592145,
+          "precision": 0.46146341463414636,
+          "lift": 5.716216559821188
+        },
+        "relational": {
+          "reviewed": 3075,
+          "captured": 1563,
+          "recall": 0.0629607250755287,
+          "precision": 0.5082926829268293,
+          "lift": 6.2962977329108645
+        }
+      }
+    },
+    {
+      "capacity": 0.05,
+      "models": {
+        "rule": {
+          "reviewed": 15375,
+          "captured": 1249,
+          "recall": 0.05031218529707956,
+          "precision": 0.08123577235772357,
+          "lift": 1.0062797016513971
+        },
+        "application": {
+          "reviewed": 15375,
+          "captured": 5032,
+          "recall": 0.20269889224572005,
+          "precision": 0.32728455284552843,
+          "lift": 4.054122865260072
+        },
+        "relational": {
+          "reviewed": 15375,
+          "captured": 5506,
+          "recall": 0.2217925478348439,
+          "precision": 0.3581138211382114,
+          "lift": 4.436009637544109
+        }
+      }
+    },
+    {
+      "capacity": 0.1,
+      "models": {
+        "rule": {
+          "reviewed": 30750,
+          "captured": 2521,
+          "recall": 0.1015508559919436,
+          "precision": 0.08198373983739837,
+          "lift": 1.0155448870549129
+        },
+        "application": {
+          "reviewed": 30750,
+          "captured": 8242,
+          "recall": 0.3320040281973817,
+          "precision": 0.26803252032520325,
+          "lift": 3.32015904764244
+        },
+        "relational": {
+          "reviewed": 30750,
+          "captured": 9042,
+          "recall": 0.36422960725075526,
+          "precision": 0.29404878048780486,
+          "lift": 3.6424263660255938
+        }
+      }
+    },
+    {
+      "capacity": 0.2,
+      "models": {
+        "rule": {
+          "reviewed": 61501,
+          "captured": 5240,
+          "recall": 0.21107754279959717,
+          "precision": 0.08520186663631486,
+          "lift": 1.055408306594152
+        },
+        "application": {
+          "reviewed": 61501,
+          "captured": 12950,
+          "recall": 0.5216515609264853,
+          "precision": 0.21056568185883157,
+          "lift": 2.608308696640127
+        },
+        "relational": {
+          "reviewed": 61501,
+          "captured": 13737,
+          "recall": 0.5533534743202417,
+          "precision": 0.22336222175249182,
+          "lift": 2.7668213564282182
+        }
+      }
+    },
+    {
+      "capacity": 0.3,
+      "models": {
+        "rule": {
+          "reviewed": 92255,
+          "captured": 7954,
+          "recall": 0.32040281973816714,
+          "precision": 0.08621754918432606,
+          "lift": 1.0679897187198908
+        },
+        "application": {
+          "reviewed": 92255,
+          "captured": 16102,
+          "recall": 0.6486203423967775,
+          "precision": 0.17453796542192834,
+          "lift": 2.162027967164657
+        },
+        "relational": {
+          "reviewed": 92255,
+          "captured": 16879,
+          "recall": 0.6799194360523666,
+          "precision": 0.1829602731559265,
+          "lift": 2.266356356835936
+        }
+      }
+    }
+  ],
+  "paired_at_10": {
+    "capacity": 0.1,
+    "recall_delta": 0.032225579053373615,
+    "conditional_ci95": [
+      0.027230614300100705,
+      0.03677744209466264
+    ],
+    "replicates": 2000
+  },
+  "calibration": [
+    {
+      "model": "application",
+      "kind": "raw",
+      "mean_risk": 0.0126375206379959,
+      "observed": 0.01268210197710718,
+      "rows": 30752
+    },
+    {
+      "model": "application",
+      "kind": "raw",
+      "mean_risk": 0.020893705303703793,
+      "observed": 0.02006438814997886,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "raw",
+      "mean_risk": 0.028291048787619094,
+      "observed": 0.026600760950863386,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "raw",
+      "mean_risk": 0.036500592048296386,
+      "observed": 0.038177620239992195,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "raw",
+      "mean_risk": 0.04649154928038228,
+      "observed": 0.045982244479854315,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "raw",
+      "mean_risk": 0.05921936304051995,
+      "observed": 0.060290722252934865,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "raw",
+      "mean_risk": 0.07667539191668503,
+      "observed": 0.07944457090826315,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "raw",
+      "mean_risk": 0.10278981662202445,
+      "observed": 0.10305355923384606,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "raw",
+      "mean_risk": 0.14793057240858645,
+      "observed": 0.15326330851029235,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "raw",
+      "mean_risk": 0.2736640909572241,
+      "observed": 0.26773113069493676,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "score",
+      "mean_risk": 0.012860161004231522,
+      "observed": 0.012486992715920915,
+      "rows": 30752
+    },
+    {
+      "model": "application",
+      "kind": "score",
+      "mean_risk": 0.02123516701184768,
+      "observed": 0.019771714740984034,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "score",
+      "mean_risk": 0.028693537136441728,
+      "observed": 0.02773893531917661,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "score",
+      "mean_risk": 0.03694599263811483,
+      "observed": 0.03707196513934506,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "score",
+      "mean_risk": 0.04695398175467167,
+      "observed": 0.04640499495951351,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "score",
+      "mean_risk": 0.059663037002845545,
+      "observed": 0.05996552957627394,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "score",
+      "mean_risk": 0.07703517622019922,
+      "observed": 0.07999739845858671,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "score",
+      "mean_risk": 0.1029919358249869,
+      "observed": 0.10259828948652076,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "score",
+      "mean_risk": 0.14771197139223274,
+      "observed": 0.15313323143962798,
+      "rows": 30751
+    },
+    {
+      "model": "application",
+      "kind": "score",
+      "mean_risk": 0.27210616311876346,
+      "observed": 0.26812136190692987,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "raw",
+      "mean_risk": 0.010381697127009851,
+      "observed": 0.010113163371488033,
+      "rows": 30752
+    },
+    {
+      "model": "relational",
+      "kind": "raw",
+      "mean_risk": 0.017693904112596387,
+      "observed": 0.017560404539689767,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "raw",
+      "mean_risk": 0.024407252995951857,
+      "observed": 0.023056160775259342,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "raw",
+      "mean_risk": 0.03194289759221528,
+      "observed": 0.03258430620142434,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "raw",
+      "mean_risk": 0.04142097801378056,
+      "observed": 0.04250268283958245,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "raw",
+      "mean_risk": 0.054052520888711965,
+      "observed": 0.055640466976683685,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "raw",
+      "mean_risk": 0.07197653975804294,
+      "observed": 0.0771682221716367,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "raw",
+      "mean_risk": 0.09982011293822518,
+      "observed": 0.10191538486553282,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "raw",
+      "mean_risk": 0.14975531403328363,
+      "observed": 0.15274300022763487,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "raw",
+      "mean_risk": 0.29932809770037666,
+      "observed": 0.2940066989691392,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "score",
+      "mean_risk": 0.01078414363623708,
+      "observed": 0.010340790842872009,
+      "rows": 30752
+    },
+    {
+      "model": "relational",
+      "kind": "score",
+      "mean_risk": 0.018323459098360913,
+      "observed": 0.017235211863028843,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "score",
+      "mean_risk": 0.025145719100760043,
+      "observed": 0.022633410295600145,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "score",
+      "mean_risk": 0.03283837135599434,
+      "observed": 0.03281194107508699,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "score",
+      "mean_risk": 0.04240804774860166,
+      "observed": 0.042697798445579006,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "score",
+      "mean_risk": 0.055111361082486,
+      "observed": 0.056063217456342886,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "score",
+      "mean_risk": 0.07307644848369994,
+      "observed": 0.07684302949497578,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "score",
+      "mean_risk": 0.10084905894773762,
+      "observed": 0.10175278852720236,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "score",
+      "mean_risk": 0.15040472345186767,
+      "observed": 0.1521901726773113,
+      "rows": 30751
+    },
+    {
+      "model": "relational",
+      "kind": "score",
+      "mean_risk": 0.29810637020273084,
+      "observed": 0.29472212285779326,
+      "rows": 30751
+    }
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "fit": 184506,
+      "early_stop": 30751,
+      "calibration": 30751,
+      "test": 61503,
+      "positives": 4965,
+      "models": {
+        "rule": {
+          "ap": 0.08612593357435433,
+          "roc_auc": 0.5240823601711325
+        },
+        "application": {
+          "ap": 0.24041252093751111,
+          "roc_auc": 0.7590335682046426,
+          "brier_raw": 0.06792831655232094,
+          "brier": 0.06792387522675437,
+          "best_iteration": 354,
+          "calibration_slope": 0.9756482997522652
+        },
+        "relational": {
+          "ap": 0.270063582879677,
+          "roc_auc": 0.7823616103342095,
+          "brier_raw": 0.06642425464542902,
+          "brier": 0.06642265234211184,
+          "best_iteration": 462,
+          "calibration_slope": 0.996137179529468
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "fit": 184506,
+      "early_stop": 30751,
+      "calibration": 30752,
+      "test": 61502,
+      "positives": 4965,
+      "models": {
+        "rule": {
+          "ap": 0.08371620089366869,
+          "roc_auc": 0.519500951181325
+        },
+        "application": {
+          "ap": 0.23774030496184814,
+          "roc_auc": 0.756998282243173,
+          "brier_raw": 0.06799650824632025,
+          "brier": 0.06799056007542632,
+          "best_iteration": 357,
+          "calibration_slope": 0.9850753104792161
+        },
+        "relational": {
+          "ap": 0.2636085435397979,
+          "roc_auc": 0.7788358971259649,
+          "brier_raw": 0.066622793786533,
+          "brier": 0.06661216101371202,
+          "best_iteration": 468,
+          "calibration_slope": 0.9826075335357853
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "fit": 184506,
+      "early_stop": 30751,
+      "calibration": 30752,
+      "test": 61502,
+      "positives": 4965,
+      "models": {
+        "rule": {
+          "ap": 0.08541764575584498,
+          "roc_auc": 0.5245359057880463
+        },
+        "application": {
+          "ap": 0.2454025145844233,
+          "roc_auc": 0.7589552999015465,
+          "brier_raw": 0.06774840254128783,
+          "brier": 0.06774757692574636,
+          "best_iteration": 334,
+          "calibration_slope": 1.0042057807360434
+        },
+        "relational": {
+          "ap": 0.270230609648943,
+          "roc_auc": 0.7777029047149135,
+          "brier_raw": 0.0664445326911346,
+          "brier": 0.06645033991147493,
+          "best_iteration": 552,
+          "calibration_slope": 1.010284246001308
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "fit": 184506,
+      "early_stop": 30751,
+      "calibration": 30752,
+      "test": 61502,
+      "positives": 4965,
+      "models": {
+        "rule": {
+          "ap": 0.08414578858216112,
+          "roc_auc": 0.5209353031579761
+        },
+        "application": {
+          "ap": 0.2368480230681447,
+          "roc_auc": 0.754733590588067,
+          "brier_raw": 0.06814265415046575,
+          "brier": 0.06813146078453149,
+          "best_iteration": 329,
+          "calibration_slope": 0.955986725626526
+        },
+        "relational": {
+          "ap": 0.2629871674131971,
+          "roc_auc": 0.7724735653777229,
+          "brier_raw": 0.06690330821600145,
+          "brier": 0.06686134466115096,
+          "best_iteration": 528,
+          "calibration_slope": 0.918723578234864
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "fit": 184506,
+      "early_stop": 30751,
+      "calibration": 30752,
+      "test": 61502,
+      "positives": 4965,
+      "models": {
+        "rule": {
+          "ap": 0.08137457400553187,
+          "roc_auc": 0.508551561943563
+        },
+        "application": {
+          "ap": 0.24583574858676002,
+          "roc_auc": 0.7572894158146593,
+          "brier_raw": 0.06774317650773624,
+          "brier": 0.06774633099795015,
+          "best_iteration": 338,
+          "calibration_slope": 1.0370025115781296
+        },
+        "relational": {
+          "ap": 0.2770819454534288,
+          "roc_auc": 0.7785647381752747,
+          "brier_raw": 0.06619157053447845,
+          "brier": 0.06619310845433372,
+          "best_iteration": 397,
+          "calibration_slope": 1.0297484445889364
+        }
+      }
+    }
+  ],
+  "explainability": {
+    "sample_size": 5120,
+    "max_additivity_error": 1.687538997430238e-14,
+    "importance": [
+      {
+        "feature": "mean_external_score",
+        "mean_abs_shap": 0.4421654365007571
+      },
+      {
+        "feature": "annuity_to_credit",
+        "mean_abs_shap": 0.12470723645761357
+      },
+      {
+        "feature": "bureau_active_debt_ratio",
+        "mean_abs_shap": 0.12329790009021158
+      },
+      {
+        "feature": "goods_to_credit",
+        "mean_abs_shap": 0.12318083596921067
+      },
+      {
+        "feature": "employment_years",
+        "mean_abs_shap": 0.10993630033561361
+      },
+      {
+        "feature": "prior_approved_term_mean",
+        "mean_abs_shap": 0.10878709923294609
+      },
+      {
+        "feature": "external_score_1",
+        "mean_abs_shap": 0.08599227983576285
+      },
+      {
+        "feature": "prior_approved_credit_to_requested",
+        "mean_abs_shap": 0.08340235844449148
+      },
+      {
+        "feature": "payments_days_since_last_late",
+        "mean_abs_shap": 0.0830435551406418
+      },
+      {
+        "feature": "bureau_active_share",
+        "mean_abs_shap": 0.07768997964604793
+      },
+      {
+        "feature": "application_annuity",
+        "mean_abs_shap": 0.0688181805080936
+      },
+      {
+        "feature": "prior_approved_amount_to_current",
+        "mean_abs_shap": 0.06441476233038206
+      },
+      {
+        "feature": "scheduled_installment_count",
+        "mean_abs_shap": 0.06015582526030379
+      },
+      {
+        "feature": "prior_refusal_rate",
+        "mean_abs_shap": 0.05688525594688457
+      },
+      {
+        "feature": "prior_latest_approved_credit",
+        "mean_abs_shap": 0.05602305283344909
+      },
+      {
+        "feature": "external_score_2",
+        "mean_abs_shap": 0.05331868714461539
+      },
+      {
+        "feature": "external_score_max",
+        "mean_abs_shap": 0.052817416612343196
+      },
+      {
+        "feature": "installment_avg_days_late",
+        "mean_abs_shap": 0.05156506445935878
+      },
+      {
+        "feature": "payments_due_90d",
+        "mean_abs_shap": 0.0514938707645779
+      },
+      {
+        "feature": "prior_approved_amount_mean",
+        "mean_abs_shap": 0.04973940812395685
+      },
+      {
+        "feature": "payments_shortfall_share_365d",
+        "mean_abs_shap": 0.04823742347332928
+      },
+      {
+        "feature": "documents_provided",
+        "mean_abs_shap": 0.04646849813794655
+      },
+      {
+        "feature": "external_score_3",
+        "mean_abs_shap": 0.04637130329737414
+      },
+      {
+        "feature": "installment_late_ratio",
+        "mean_abs_shap": 0.04633280285712784
+      },
+      {
+        "feature": "external_score_min",
+        "mean_abs_shap": 0.045436481079207655
+      },
+      {
+        "feature": "income_is_wage",
+        "mean_abs_shap": 0.04244336792167117
+      },
+      {
+        "feature": "days_since_id_change",
+        "mean_abs_shap": 0.04237492085340931
+      },
+      {
+        "feature": "bureau_days_since_last_loan",
+        "mean_abs_shap": 0.03950501487567572
+      },
+      {
+        "feature": "payments_due_365d",
+        "mean_abs_shap": 0.03631243929447188
+      },
+      {
+        "feature": "prior_approved_amount_max",
+        "mean_abs_shap": 0.03482761464943196
+      },
+      {
+        "feature": "prior_latest_approved_annuity",
+        "mean_abs_shap": 0.0345366598114928
+      },
+      {
+        "feature": "uses_work_phone",
+        "mean_abs_shap": 0.0337250378182344
+      },
+      {
+        "feature": "annuity_to_income",
+        "mean_abs_shap": 0.03175793865121769
+      },
+      {
+        "feature": "bureau_active_count",
+        "mean_abs_shap": 0.03018380202157301
+      },
+      {
+        "feature": "bureau_active_debt_max",
+        "mean_abs_shap": 0.029350750814809444
+      },
+      {
+        "feature": "days_since_phone_change",
+        "mean_abs_shap": 0.02855777369451879
+      },
+      {
+        "feature": "prior_days_since_last_refusal",
+        "mean_abs_shap": 0.028346806861411555
+      },
+      {
+        "feature": "prior_approved_count",
+        "mean_abs_shap": 0.027813926436530002
+      },
+      {
+        "feature": "days_since_registration",
+        "mean_abs_shap": 0.026420305598973504
+      },
+      {
+        "feature": "prior_latest_approval_days",
+        "mean_abs_shap": 0.023721285323605318
+      },
+      {
+        "feature": "bureau_requests_quarter",
+        "mean_abs_shap": 0.022662375935167303
+      },
+      {
+        "feature": "applied_credit",
+        "mean_abs_shap": 0.02209735122255594
+      },
+      {
+        "feature": "active_bureau_debt_to_income",
+        "mean_abs_shap": 0.019100655393412713
+      },
+      {
+        "feature": "bureau_loans_2y",
+        "mean_abs_shap": 0.01818210854085239
+      },
+      {
+        "feature": "payments_recent_avg_late_days",
+        "mean_abs_shap": 0.01631438472878196
+      },
+      {
+        "feature": "days_since_last_prior_decision",
+        "mean_abs_shap": 0.015536040468680862
+      },
+      {
+        "feature": "payments_late_rate_90d",
+        "mean_abs_shap": 0.013947754379705501
+      },
+      {
+        "feature": "reported_income",
+        "mean_abs_shap": 0.013898902884293957
+      },
+      {
+        "feature": "external_score_spread",
+        "mean_abs_shap": 0.01388890690411392
+      },
+      {
+        "feature": "bureau_loan_count",
+        "mean_abs_shap": 0.013303300386226838
+      },
+      {
+        "feature": "credit_to_income",
+        "mean_abs_shap": 0.011806400431515051
+      },
+      {
+        "feature": "goods_to_income",
+        "mean_abs_shap": 0.011771867660818117
+      },
+      {
+        "feature": "bureau_consumer_credit_count",
+        "mean_abs_shap": 0.010720025230197742
+      },
+      {
+        "feature": "payments_recent_max_delay",
+        "mean_abs_shap": 0.010654475771900627
+      },
+      {
+        "feature": "payments_late_rate_365d",
+        "mean_abs_shap": 0.008581076653519587
+      },
+      {
+        "feature": "bureau_credit_card_count",
+        "mean_abs_shap": 0.007347451983816818
+      },
+      {
+        "feature": "is_revolving",
+        "mean_abs_shap": 0.007178731580625097
+      },
+      {
+        "feature": "prior_application_count",
+        "mean_abs_shap": 0.006740385530111137
+      },
+      {
+        "feature": "bureau_loans_180d",
+        "mean_abs_shap": 0.006282964141041983
+      },
+      {
+        "feature": "prior_refusal_rate_last_year",
+        "mean_abs_shap": 0.006082019086181874
+      },
+      {
+        "feature": "bureau_requests_year",
+        "mean_abs_shap": 0.0051321275728473045
+      },
+      {
+        "feature": "observed_external_scores",
+        "mean_abs_shap": 0.004888603209870408
+      },
+      {
+        "feature": "prior_decisions_180d",
+        "mean_abs_shap": 0.0046043808034255
+      },
+      {
+        "feature": "payments_underpaid_count",
+        "mean_abs_shap": 0.004013306553390468
+      },
+      {
+        "feature": "bureau_loans_last_year",
+        "mean_abs_shap": 0.0039210984691835345
+      },
+      {
+        "feature": "bureau_requests_month",
+        "mean_abs_shap": 0.003390203695406828
+      },
+      {
+        "feature": "prior_applications_last_year",
+        "mean_abs_shap": 0.0028488101492822097
+      },
+      {
+        "feature": "prior_accepted_365d",
+        "mean_abs_shap": 0.00269658266211777
+      },
+      {
+        "feature": "bureau_overdue_to_credit",
+        "mean_abs_shap": 0.0023927213816742534
+      },
+      {
+        "feature": "bureau_overdue_amount_max",
+        "mean_abs_shap": 0.002078521408030476
+      },
+      {
+        "feature": "bureau_requests_week",
+        "mean_abs_shap": 0.0013757367600687978
+      },
+      {
+        "feature": "prior_refused_365d",
+        "mean_abs_shap": 0.0012024366691005795
+      },
+      {
+        "feature": "prior_decisions_90d",
+        "mean_abs_shap": 0.0011292399200544814
+      },
+      {
+        "feature": "bureau_prolonged_loans",
+        "mean_abs_shap": 0.0008966024549065072
+      },
+      {
+        "feature": "bureau_overdue_days_mean",
+        "mean_abs_shap": 0.0008684676056049268
+      },
+      {
+        "feature": "bureau_requests_day",
+        "mean_abs_shap": 0.0005906859936682218
+      },
+      {
+        "feature": "bureau_avg_days_overdue",
+        "mean_abs_shap": 0.000333873020616535
+      },
+      {
+        "feature": "income_is_pension",
+        "mean_abs_shap": 0.00027654847243273713
+      },
+      {
+        "feature": "bureau_overdue_days_max",
+        "mean_abs_shap": 0.00017730262540256557
+      },
+      {
+        "feature": "bureau_requests_hour",
+        "mean_abs_shap": 7.16605469618629e-05
+      },
+      {
+        "feature": "bureau_accounts_overdue",
+        "mean_abs_shap": 1.3367628099978908e-05
+      }
+    ]
+  },
+  "provenance": {
+    "dataset": "mohameddhameem/home-credit-default-risk",
+    "revision": "0c3a5ef31b39190ca2ac649d79b42c7f5b078227",
+    "manifest_sha256_canonical": "7af052f4765787ffdc0a08f8d3f3c759c54f630b9bfa8367f8599b91635ae633",
+    "verified_shards": 6
+  },
+  "slices": [
+    {
+      "field": "loan_type",
+      "group": "Kho\u1ea3n vay quay v\u00f2ng",
+      "rows": 29279,
+      "positives": 1604,
+      "models": {
+        "application": {
+          "ap": 0.1483634683841427,
+          "roc_auc": 0.7451775259232226,
+          "brier": 0.04932011812462057
+        },
+        "relational": {
+          "ap": 0.17364076397617947,
+          "roc_auc": 0.7654372875399575,
+          "brier": 0.04856774719653277
+        }
+      }
+    },
+    {
+      "field": "loan_type",
+      "group": "Kho\u1ea3n vay ti\u1ec1n m\u1eb7t",
+      "rows": 278232,
+      "positives": 23221,
+      "models": {
+        "application": {
+          "ap": 0.24631956141153263,
+          "roc_auc": 0.7567909828278266,
+          "brier": 0.06986400274430195
+        },
+        "relational": {
+          "ap": 0.274137760172403,
+          "roc_auc": 0.7776281534654031,
+          "brier": 0.0683958071833542
+        }
+      }
+    },
+    {
+      "field": "external_score_count",
+      "group": "0",
+      "rows": 172,
+      "positives": 14,
+      "models": {
+        "application": {
+          "ap": 0.18480856040277038,
+          "roc_auc": 0.6993670886075949,
+          "brier": 0.07225203597769703
+        },
+        "relational": {
+          "ap": 0.44036457834859694,
+          "roc_auc": 0.7255877034358047,
+          "brier": 0.06752008935121895
+        }
+      }
+    },
+    {
+      "field": "external_score_count",
+      "group": "1",
+      "rows": 36737,
+      "positives": 3645,
+      "models": {
+        "application": {
+          "ap": 0.25160737754844614,
+          "roc_auc": 0.734095286085249,
+          "brier": 0.08235092295042536
+        },
+        "relational": {
+          "ap": 0.29266438900962943,
+          "roc_auc": 0.765382074034943,
+          "brier": 0.07990356037769619
+        }
+      }
+    },
+    {
+      "field": "external_score_count",
+      "group": "2",
+      "rows": 161013,
+      "positives": 13168,
+      "models": {
+        "application": {
+          "ap": 0.24413076280231183,
+          "roc_auc": 0.7557475560078663,
+          "brier": 0.06864575594495004
+        },
+        "relational": {
+          "ap": 0.27140915899963103,
+          "roc_auc": 0.7762998079702121,
+          "brier": 0.06722822096990178
+        }
+      }
+    },
+    {
+      "field": "external_score_count",
+      "group": "3",
+      "rows": 109589,
+      "positives": 7998,
+      "models": {
+        "application": {
+          "ap": 0.2302129206099021,
+          "roc_auc": 0.7648578778549999,
+          "brier": 0.061975496094874495
+        },
+        "relational": {
+          "ap": 0.2519055610808286,
+          "roc_auc": 0.782113059099199,
+          "brier": 0.060957479294597675
+        }
+      }
+    }
+  ]
+}
