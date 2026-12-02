@@ -1,0 +1,10 @@
+/.venv/
+/data/*
+!/data/README.md
+/reports/*
+!/reports/README.md
+__pycache__/
+.pytest_cache/
+*.pyc
+*.duckdb
+*.duckdb.wal

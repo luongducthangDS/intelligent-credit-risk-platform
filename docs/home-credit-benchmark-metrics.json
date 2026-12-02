@@ -1,0 +1,510 @@
+{
+  "core": {
+    "data_source": "home_credit_hf",
+    "seed": 42,
+    "versions": {
+      "duckdb": "2.0.0",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.8.0",
+      "lightgbm": "4.7.0"
+    },
+    "application_splits": {
+      "fit": {
+        "rows": 184506,
+        "events": 14895
+      },
+      "calibration": {
+        "rows": 46126,
+        "events": 3724
+      },
+      "policy": {
+        "rows": 30751,
+        "events": 2482
+      },
+      "holdout": {
+        "rows": 46128,
+        "events": 3724
+      }
+    },
+    "approval_target_on_policy_partition": 0.7,
+    "selected_model": "lightgbm",
+    "models": {
+      "logistic_application": {
+        "policy_selection": {
+          "average_precision": 0.09586059702294722,
+          "roc_auc": 0.5543853129778381,
+          "ks": 0.09843536093856453,
+          "brier": 0.07406355135181743
+        },
+        "holdout_uncalibrated": {
+          "average_precision": 0.0936203228104984,
+          "roc_auc": 0.5593151380496195,
+          "ks": 0.09690409807720352,
+          "brier": 0.07410532839307106
+        },
+        "holdout_calibrated": {
+          "average_precision": 0.0936203228104984,
+          "roc_auc": 0.5593151380496195,
+          "ks": 0.09690409807720352,
+          "brier": 0.0741113948360643
+        },
+        "holdout_policy": {
+          "threshold": 0.08370805753999508,
+          "lgd": 0.45,
+          "applications": 46128,
+          "approved": 32407,
+          "approval_rate": 0.7025450919181409,
+          "approved_events": 2327,
+          "approved_event_rate": 0.07180547412596044,
+          "mean_approved_probability": 0.07578946661609431,
+          "review_recall": 0.3751342642320086,
+          "good_review_rate": 0.2906329591547967,
+          "exposure_proxy": 20127137760.0,
+          "simulated_loss": 667344248.4790839
+        }
+      },
+      "logistic_full": {
+        "policy_selection": {
+          "average_precision": 0.14586188500080324,
+          "roc_auc": 0.6435575950159269,
+          "ks": 0.2183615626197824,
+          "brier": 0.07239971460035875
+        },
+        "holdout_uncalibrated": {
+          "average_precision": 0.1361668972304092,
+          "roc_auc": 0.6364756497801162,
+          "ks": 0.19998128583820246,
+          "brier": 0.07275361362634791
+        },
+        "holdout_calibrated": {
+          "average_precision": 0.1361668972304092,
+          "roc_auc": 0.6364756497801162,
+          "ks": 0.19998128583820246,
+          "brier": 0.07277814238999636
+        },
+        "holdout_policy": {
+          "threshold": 0.08955542675425658,
+          "lgd": 0.45,
+          "applications": 46128,
+          "approved": 32229,
+          "approval_rate": 0.6986862643080125,
+          "approved_events": 1966,
+          "approved_event_rate": 0.06100096186664184,
+          "mean_approved_probability": 0.05936266311698699,
+          "review_recall": 0.47207303974221265,
+          "good_review_rate": 0.28631732855391,
+          "exposure_proxy": 19686624678.0,
+          "simulated_loss": 519994323.33659524
+        }
+      },
+      "random_forest": {
+        "policy_selection": {
+          "average_precision": 0.16362325407316006,
+          "roc_auc": 0.6754324439583809,
+          "ks": 0.26450175958613786,
+          "brier": 0.07154803921447812
+        },
+        "holdout_uncalibrated": {
+          "average_precision": 0.1576467835349652,
+          "roc_auc": 0.6690807357006122,
+          "ks": 0.2440248933814585,
+          "brier": 0.0719111482322591
+        },
+        "holdout_calibrated": {
+          "average_precision": 0.1576467835349652,
+          "roc_auc": 0.6690807357006122,
+          "ks": 0.2440248933814585,
+          "brier": 0.07184106127613663
+        },
+        "holdout_policy": {
+          "threshold": 0.0899813015664674,
+          "lgd": 0.45,
+          "applications": 46128,
+          "approved": 32191,
+          "approval_rate": 0.6978624696496705,
+          "approved_events": 1812,
+          "approved_event_rate": 0.0562890248827312,
+          "mean_approved_probability": 0.05506710242763436,
+          "review_recall": 0.5134264232008593,
+          "good_review_rate": 0.2835817375719272,
+          "exposure_proxy": 20374603407.0,
+          "simulated_loss": 495727427.54632276
+        }
+      },
+      "lightgbm": {
+        "policy_selection": {
+          "average_precision": 0.18863200473820568,
+          "roc_auc": 0.7047478838688828,
+          "ks": 0.29569696893511455,
+          "brier": 0.07046461283102304
+        },
+        "holdout_uncalibrated": {
+          "average_precision": 0.18173069434113945,
+          "roc_auc": 0.6989752539912991,
+          "ks": 0.281803182947599,
+          "brier": 0.07079575494707548
+        },
+        "holdout_calibrated": {
+          "average_precision": 0.18173069434113945,
+          "roc_auc": 0.6989752539912991,
+          "ks": 0.281803182947599,
+          "brier": 0.0707913063617759
+        },
+        "holdout_policy": {
+          "threshold": 0.08982003616996798,
+          "lgd": 0.45,
+          "applications": 46128,
+          "approved": 32235,
+          "approval_rate": 0.6988163371488033,
+          "approved_events": 1642,
+          "approved_event_rate": 0.05093842097099426,
+          "mean_approved_probability": 0.05068392053673084,
+          "review_recall": 0.5590762620837809,
+          "good_review_rate": 0.2785350438637864,
+          "exposure_proxy": 20456231242.5,
+          "simulated_loss": 464196177.5891
+        }
+      }
+    },
+    "selected_policy": {
+      "threshold": 0.08982003616996798,
+      "lgd": 0.45,
+      "applications": 46128,
+      "approved": 32235,
+      "approval_rate": 0.6988163371488033,
+      "approved_events": 1642,
+      "approved_event_rate": 0.05093842097099426,
+      "mean_approved_probability": 0.05068392053673084,
+      "review_recall": 0.5590762620837809,
+      "good_review_rate": 0.2785350438637864,
+      "exposure_proxy": 20456231242.5,
+      "simulated_loss": 464196177.5891
+    },
+    "reference_policy": {
+      "threshold": 0.2132888888888889,
+      "lgd": 0.45,
+      "applications": 46128,
+      "approved": 32420,
+      "approval_rate": 0.702826916406521,
+      "approved_events": 2588,
+      "approved_event_rate": 0.07982726711906231,
+      "mean_approved_probability": 0.07910472673704089,
+      "review_recall": 0.3050483351235231,
+      "good_review_rate": 0.296481464012829,
+      "exposure_proxy": 16782927156.0,
+      "simulated_loss": 562871274.7281642
+    },
+    "shap": {
+      "model": "lightgbm",
+      "max_additivity_error": 1.2434497875801753e-14
+    },
+    "feature_count": 13
+  },
+  "enriched": {
+    "data_source": "home_credit_hf",
+    "seed": 42,
+    "versions": {
+      "duckdb": "2.0.0",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.8.0",
+      "lightgbm": "4.7.0"
+    },
+    "application_splits": {
+      "fit": {
+        "rows": 184506,
+        "events": 14895
+      },
+      "calibration": {
+        "rows": 46126,
+        "events": 3724
+      },
+      "policy": {
+        "rows": 30751,
+        "events": 2482
+      },
+      "holdout": {
+        "rows": 46128,
+        "events": 3724
+      }
+    },
+    "approval_target_on_policy_partition": 0.7,
+    "selected_model": "lightgbm",
+    "models": {
+      "logistic_application": {
+        "policy_selection": {
+          "average_precision": 0.22204691290386944,
+          "roc_auc": 0.7423258633408194,
+          "ks": 0.36535606510139484,
+          "brier": 0.06885072990102108
+        },
+        "holdout_uncalibrated": {
+          "average_precision": 0.23541411648902344,
+          "roc_auc": 0.74150727754946,
+          "ks": 0.3551251320858104,
+          "brier": 0.06844920941981783
+        },
+        "holdout_calibrated": {
+          "average_precision": 0.23541411648902344,
+          "roc_auc": 0.74150727754946,
+          "ks": 0.3551251320858104,
+          "brier": 0.0684552531110566
+        },
+        "holdout_policy": {
+          "threshold": 0.09177861668635721,
+          "lgd": 0.45,
+          "applications": 46128,
+          "approved": 32515,
+          "approval_rate": 0.704886403052376,
+          "approved_events": 1418,
+          "approved_event_rate": 0.04361064124250346,
+          "mean_approved_probability": 0.04478674116546266,
+          "review_recall": 0.6192266380236305,
+          "good_review_rate": 0.2666493727006886,
+          "exposure_proxy": 20214251509.5,
+          "simulated_loss": 396332965.59412026
+        }
+      },
+      "logistic_full": {
+        "policy_selection": {
+          "average_precision": 0.23587200593183272,
+          "roc_auc": 0.7528298481815188,
+          "ks": 0.38224348280131004,
+          "brier": 0.06809048885742197
+        },
+        "holdout_uncalibrated": {
+          "average_precision": 0.2433082411228142,
+          "roc_auc": 0.7516023874386737,
+          "ks": 0.3750195171381497,
+          "brier": 0.06795583427850778
+        },
+        "holdout_calibrated": {
+          "average_precision": 0.2433082411228142,
+          "roc_auc": 0.7516023874386737,
+          "ks": 0.3750195171381497,
+          "brier": 0.06795348128489635
+        },
+        "holdout_policy": {
+          "threshold": 0.08999863673512921,
+          "lgd": 0.45,
+          "applications": 46128,
+          "approved": 32374,
+          "approval_rate": 0.7018296912937911,
+          "approved_events": 1331,
+          "approved_event_rate": 0.04111323901896584,
+          "mean_approved_probability": 0.04232753017760002,
+          "review_recall": 0.6425886143931256,
+          "good_review_rate": 0.26792283746816337,
+          "exposure_proxy": 20106802197.0,
+          "simulated_loss": 374790368.2071258
+        }
+      },
+      "random_forest": {
+        "policy_selection": {
+          "average_precision": 0.24035817761804756,
+          "roc_auc": 0.7577605774202936,
+          "ks": 0.38807979481343463,
+          "brier": 0.06783868828754881
+        },
+        "holdout_uncalibrated": {
+          "average_precision": 0.25102767211750787,
+          "roc_auc": 0.754244610255543,
+          "ks": 0.37842337695681794,
+          "brier": 0.06799582240778791
+        },
+        "holdout_calibrated": {
+          "average_precision": 0.25102767211750787,
+          "roc_auc": 0.754244610255543,
+          "ks": 0.37842337695681794,
+          "brier": 0.06774430045810612
+        },
+        "holdout_policy": {
+          "threshold": 0.08921953408084421,
+          "lgd": 0.45,
+          "applications": 46128,
+          "approved": 32356,
+          "approval_rate": 0.7014394727714187,
+          "approved_events": 1336,
+          "approved_event_rate": 0.04129064161206577,
+          "mean_approved_probability": 0.0410615319438149,
+          "review_recall": 0.6412459720730398,
+          "good_review_rate": 0.2684652391283841,
+          "exposure_proxy": 20166769260.0,
+          "simulated_loss": 366177592.4859104
+        }
+      },
+      "lightgbm": {
+        "policy_selection": {
+          "average_precision": 0.25427860480741143,
+          "roc_auc": 0.7710529573586371,
+          "ks": 0.41220882468813125,
+          "brier": 0.06708545685925674
+        },
+        "holdout_uncalibrated": {
+          "average_precision": 0.26768063270112324,
+          "roc_auc": 0.7660859340732605,
+          "ks": 0.39569496767374257,
+          "brier": 0.0668373809796369
+        },
+        "holdout_calibrated": {
+          "average_precision": 0.26768063270112324,
+          "roc_auc": 0.7660859340732605,
+          "ks": 0.39569496767374257,
+          "brier": 0.06683464117457619
+        },
+        "holdout_policy": {
+          "threshold": 0.08819955551743736,
+          "lgd": 0.45,
+          "applications": 46128,
+          "approved": 32416,
+          "approval_rate": 0.7027402011793271,
+          "approved_events": 1270,
+          "approved_event_rate": 0.039178183613030604,
+          "mean_approved_probability": 0.039192445730092486,
+          "review_recall": 0.658968850698174,
+          "good_review_rate": 0.2654938213376097,
+          "exposure_proxy": 20063187396.0,
+          "simulated_loss": 348973104.0787891
+        }
+      },
+      "lightgbm_fixed": {
+        "policy_selection": {
+          "average_precision": 0.2513994464776106,
+          "roc_auc": 0.7676763660184308,
+          "ks": 0.4055124948017961,
+          "brier": 0.06726566455653579
+        },
+        "holdout_uncalibrated": {
+          "average_precision": 0.26548656330619913,
+          "roc_auc": 0.7636593813323044,
+          "ks": 0.3880925294221174,
+          "brier": 0.06699284139046356
+        },
+        "holdout_calibrated": {
+          "average_precision": 0.26548656330619913,
+          "roc_auc": 0.7636593813323044,
+          "ks": 0.3880925294221174,
+          "brier": 0.06698651980997512
+        },
+        "holdout_policy": {
+          "threshold": 0.08769525544084206,
+          "lgd": 0.45,
+          "applications": 46128,
+          "approved": 32374,
+          "approval_rate": 0.7018296912937911,
+          "approved_events": 1297,
+          "approved_event_rate": 0.04006301352937543,
+          "mean_approved_probability": 0.0394968604107868,
+          "review_recall": 0.65171858216971,
+          "good_review_rate": 0.26712102631827184,
+          "exposure_proxy": 20065917802.5,
+          "simulated_loss": 350577257.32816714
+        }
+      }
+    },
+    "selected_policy": {
+      "threshold": 0.08819955551743736,
+      "lgd": 0.45,
+      "applications": 46128,
+      "approved": 32416,
+      "approval_rate": 0.7027402011793271,
+      "approved_events": 1270,
+      "approved_event_rate": 0.039178183613030604,
+      "mean_approved_probability": 0.039192445730092486,
+      "review_recall": 0.658968850698174,
+      "good_review_rate": 0.2654938213376097,
+      "exposure_proxy": 20063187396.0,
+      "simulated_loss": 348973104.0787891
+    },
+    "reference_policy": {
+      "threshold": 0.2132888888888889,
+      "lgd": 0.45,
+      "applications": 46128,
+      "approved": 32420,
+      "approval_rate": 0.702826916406521,
+      "approved_events": 2588,
+      "approved_event_rate": 0.07982726711906231,
+      "mean_approved_probability": 0.07871758837614587,
+      "review_recall": 0.3050483351235231,
+      "good_review_rate": 0.296481464012829,
+      "exposure_proxy": 16782927156.0,
+      "simulated_loss": 564061085.9768956
+    },
+    "shap": {
+      "model": "lightgbm",
+      "max_additivity_error": 1.865174681370263e-14
+    },
+    "feature_count": 33,
+    "lightgbm_tuning": {
+      "selection_partition": "inner_validation_within_fit",
+      "inner_fit_rows": 147604,
+      "inner_validation_rows": 36902,
+      "chosen": "shallow",
+      "common_params": {
+        "learning_rate": 0.035,
+        "subsample": 0.9,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.9,
+        "random_state": 42,
+        "n_jobs": 4,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1,
+        "metric": "average_precision"
+      },
+      "candidates": {
+        "shallow": {
+          "params": {
+            "num_leaves": 24,
+            "max_depth": 6,
+            "min_child_samples": 100,
+            "reg_alpha": 0.2,
+            "reg_lambda": 8
+          },
+          "best_iteration": 581,
+          "validation_ap": 0.24892277394441673
+        },
+        "balanced": {
+          "params": {
+            "num_leaves": 40,
+            "max_depth": 7,
+            "min_child_samples": 80,
+            "reg_alpha": 0.2,
+            "reg_lambda": 6
+          },
+          "best_iteration": 299,
+          "validation_ap": 0.24707282898114452
+        },
+        "deeper": {
+          "params": {
+            "num_leaves": 64,
+            "max_depth": 8,
+            "min_child_samples": 60,
+            "reg_alpha": 0.3,
+            "reg_lambda": 8
+          },
+          "best_iteration": 255,
+          "validation_ap": 0.24766994838187556
+        }
+      }
+    }
+  },
+  "paired_holdout_comparison": {
+    "rows": 46128,
+    "positives": 3724,
+    "bootstrap_repetitions": 400,
+    "bootstrap_seed": 42,
+    "ap_delta": 0.0859499383599838,
+    "ap_delta_ci95": [
+      0.07529831806768926,
+      0.09742569978266981
+    ],
+    "auc_delta": 0.06711068008196142,
+    "auc_delta_ci95": [
+      0.06013065983858137,
+      0.07568787218054232
+    ]
+  },
+  "source_manifest": "home-credit-hf-source.json"
+}

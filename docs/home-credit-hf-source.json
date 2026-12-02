@@ -1,0 +1,42 @@
+{
+  "dataset": "mohameddhameem/home-credit-default-risk",
+  "main_revision": "0c3a5ef31b39190ca2ac649d79b42c7f5b078227",
+  "files": [
+    {
+      "file": "application_train/0000.parquet",
+      "source": "https://huggingface.co/datasets/mohameddhameem/home-credit-default-risk/resolve/0c3a5ef31b39190ca2ac649d79b42c7f5b078227/application_train_dated/train-00000-of-00001.parquet",
+      "bytes": 57065624,
+      "sha256": "8888c658ea7a12f664a958b8f11096d574eb450bb773934bbc003ddf12807656"
+    },
+    {
+      "file": "bureau/0000.parquet",
+      "source": "https://huggingface.co/datasets/mohameddhameem/home-credit-default-risk/resolve/0c3a5ef31b39190ca2ac649d79b42c7f5b078227/bureau/train-00000-of-00001.parquet",
+      "bytes": 66538031,
+      "sha256": "85374f2427d9bf956326debc45db69fc91ea3f564532a6cc414119d5cf15688f"
+    },
+    {
+      "file": "installments_payments/0000.parquet",
+      "source": "https://huggingface.co/datasets/mohameddhameem/home-credit-default-risk/resolve/0c3a5ef31b39190ca2ac649d79b42c7f5b078227/installments_payments/train-00000-of-00002.parquet",
+      "bytes": 263050996,
+      "sha256": "c635403f36de163b1ae04b18cc561ea3950d1565911678566bd15a8114e996b5"
+    },
+    {
+      "file": "installments_payments/0001.parquet",
+      "source": "https://huggingface.co/datasets/mohameddhameem/home-credit-default-risk/resolve/0c3a5ef31b39190ca2ac649d79b42c7f5b078227/installments_payments/train-00001-of-00002.parquet",
+      "bytes": 262427737,
+      "sha256": "d2a8ed2c9edafc760be9b2fa933986fc4340d12d64e0ec6a8dbaa50a79eac45e"
+    },
+    {
+      "file": "previous_application/0000.parquet",
+      "source": "https://huggingface.co/datasets/mohameddhameem/home-credit-default-risk/resolve/0c3a5ef31b39190ca2ac649d79b42c7f5b078227/previous_application/train-00000-of-00002.parquet",
+      "bytes": 59254156,
+      "sha256": "f56069757c14eb8e968803c2e209331bc6e5e3659d06ec0dbcb0f8ed91efe96c"
+    },
+    {
+      "file": "previous_application/0001.parquet",
+      "source": "https://huggingface.co/datasets/mohameddhameem/home-credit-default-risk/resolve/0c3a5ef31b39190ca2ac649d79b42c7f5b078227/previous_application/train-00001-of-00002.parquet",
+      "bytes": 58882252,
+      "sha256": "d8b6e703c6ca08168de22c248e90b7147ccd356b3f09ae9f0be23f6b252663ec"
+    }
+  ]
+}
